@@ -307,16 +307,17 @@ export default function Home() {
               <div className="bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 border border-black/10 dark:border-white/10">
                 <p className="text-lg text-black/70 dark:text-white/70 leading-relaxed">
                   I&apos;m a developer based in Portland, Oregon, working
-                  mostly in JavaScript and Python. These days most of my time
-                  goes into Toffee Links, an Everton transfer-rumours site I
+                  mostly in JavaScript and Python. Outside of work, my main
+                  focus is Toffee Links, an Everton transfer-rumours site I
                   co-own.
                 </p>
               </div>
               <div className="bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 border border-black/10 dark:border-white/10">
                 <p className="text-lg text-black/70 dark:text-white/70 leading-relaxed">
-                  Outside of work, I&apos;m a home lab enthusiast, 3D printer
-                  hobbyist, runner, general nerd, home chef, pet parent, and
-                  traveler who has been to all seven continents. My home lab
+                  Outside of software engineering, I&apos;m a home lab
+                  enthusiast, 3D printer tinkerer, runner, general nerd, home
+                  chef, pet parent, and traveler who has been to all seven
+                  continents. My home lab
                   runs two NAS servers, one for photo backups and one that
                   keeps my security camera footage stored locally.
                 </p>
