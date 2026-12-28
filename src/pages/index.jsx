@@ -309,8 +309,7 @@ export default function Home() {
                   I&apos;m a developer based in Portland, Oregon, working
                   mostly in JavaScript and Python. These days most of my time
                   goes into Toffee Links, an Everton transfer-rumours site I
-                  co-own — I designed and built it, and I keep it running in
-                  production.
+                  co-own.
                 </p>
               </div>
               <div className="bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 border border-black/10 dark:border-white/10">
