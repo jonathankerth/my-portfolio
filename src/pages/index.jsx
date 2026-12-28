@@ -25,6 +25,8 @@ const resumePdf =
 const siteDescription =
   'Full-stack developer in Portland, Oregon, building web apps with React, Next.js, TypeScript, Python and AWS. Currently at Portland General Electric.'
 
+const previewImage = 'https://www.jonathankerth.com/og-image.png'
+
 const ImageCarousel = dynamic(() => import('../components/ImageCarousel'), {
   ssr: false,
   loading: () => (
@@ -186,6 +188,10 @@ export default function Home() {
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Jonathan Gallardo-Kerth | Full-Stack Developer" />
         <meta property="og:description" content={siteDescription} />
+        <meta property="og:image" content={previewImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Jonathan Gallardo-Kerth, Full-Stack Developer" />
         <meta property="og:url" content="https://jonathankerth.com" />
         <meta property="og:site_name" content="Jonathan Gallardo-Kerth Portfolio" />
         <meta property="og:locale" content="en_US" />
@@ -194,6 +200,7 @@ export default function Home() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Jonathan Gallardo-Kerth | Full-Stack Developer" />
         <meta name="twitter:description" content={siteDescription} />
+        <meta name="twitter:image" content={previewImage} />
         <meta name="twitter:creator" content="@jonathankerth" />
 
         {/* SEO: Additional meta */}
