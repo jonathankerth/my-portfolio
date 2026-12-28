@@ -315,9 +315,11 @@ export default function Home() {
               </div>
               <div className="bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 border border-black/10 dark:border-white/10">
                 <p className="text-lg text-black/70 dark:text-white/70 leading-relaxed">
-                  Outside of work, I&apos;m a 3D printer hobbyist, runner,
-                  general nerd, home chef, pet parent, and traveler who has
-                  been to all seven continents.
+                  Outside of work, I&apos;m a home lab enthusiast, 3D printer
+                  hobbyist, runner, general nerd, home chef, pet parent, and
+                  traveler who has been to all seven continents. My home lab
+                  runs two NAS servers, one for photo backups and one that
+                  keeps my security camera footage stored locally.
                 </p>
               </div>
             </motion.div>
