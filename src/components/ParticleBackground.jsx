@@ -6,7 +6,6 @@ const ParticleBackground = () => {
   const containerRef = useRef()
   const mousePos = useRef({ x: 0, y: 0 })
   const particlesMesh = useRef()
-  const clock = useRef(new THREE.Clock())
 
   useEffect(() => {
     // Scene setup
@@ -154,13 +153,25 @@ const ParticleBackground = () => {
       })
     }
 
-    // Animation — skip frames when the tab is hidden to save GPU/main thread
+    // Pause while scrolling so the GPU is free to keep the page smooth
+    let lastScroll = -Infinity
+    const handleScroll = () => {
+      lastScroll = performance.now()
+    }
+
+    // Animation — skip frames when the tab is hidden or the page is scrolling.
+    // Time only advances on drawn frames, so particles resume where they stopped.
     let rafId
+    let elapsedTime = 0
+    let lastFrame = performance.now()
     const animate = () => {
       rafId = requestAnimationFrame(animate)
-      if (document.hidden) return
+      const now = performance.now()
+      const delta = Math.min((now - lastFrame) / 1000, 0.05)
+      lastFrame = now
+      if (document.hidden || now - lastScroll < 150) return
 
-      const elapsedTime = clock.current.getElapsedTime()
+      elapsedTime += delta
 
       if (particlesMesh.current) {
         particlesMesh.current.material.uniforms.uTime.value = elapsedTime
@@ -184,12 +195,14 @@ const ParticleBackground = () => {
 
     window.addEventListener('mousemove', handleMouseMove)
     window.addEventListener('resize', handleResize)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     animate()
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId)
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('resize', handleResize)
+      window.removeEventListener('scroll', handleScroll)
       container?.removeChild(renderer.domElement)
       geometry.dispose()
       material.dispose()

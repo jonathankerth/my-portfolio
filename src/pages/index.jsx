@@ -150,7 +150,7 @@ export default function Home() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="group relative p-3 rounded-full bg-white/70 dark:bg-white/[0.06] backdrop-blur-sm border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all duration-300"
+      className="group relative p-3 rounded-full bg-white/70 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all duration-300"
       whileHover={{ scale: 1.1, y: -2 }}
       whileTap={{ scale: 0.95 }}
     >
@@ -286,25 +286,13 @@ export default function Home() {
 
       {/* About Section */}
       <Section id="about">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8 }}
-          className="text-center space-y-8"
-        >
+        <div className="text-center space-y-8">
           <h2 className="text-4xl md:text-5xl font-bold text-black dark:text-white mb-8">
             About Me
           </h2>
           <div className="grid md:grid-cols-2 gap-8 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="space-y-6"
-            >
-              <div className="bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 border border-black/10 dark:border-white/10">
+            <div className="space-y-6">
+              <div className="bg-white/70 dark:bg-white/[0.04] rounded-2xl p-6 border border-black/10 dark:border-white/10">
                 <p className="text-lg text-black/70 dark:text-white/70 leading-relaxed">
                   I&apos;m a developer based in Portland, Oregon, working
                   mostly in JavaScript and Python. Outside of work, my main
@@ -312,7 +300,7 @@ export default function Home() {
                   co-own.
                 </p>
               </div>
-              <div className="bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 border border-black/10 dark:border-white/10">
+              <div className="bg-white/70 dark:bg-white/[0.04] rounded-2xl p-6 border border-black/10 dark:border-white/10">
                 <p className="text-lg text-black/70 dark:text-white/70 leading-relaxed">
                   Outside of software engineering, I&apos;m a home lab
                   enthusiast, 3D printer tinkerer, runner, general nerd, home
@@ -322,30 +310,19 @@ export default function Home() {
                   keeps my security camera footage stored locally.
                 </p>
               </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
+            </div>
+            <div>
               <ImageCarousel />
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </Section>
 
       <SectionDivider variant="wave" />
 
       {/* Resume Section */}
       <Section id="resume" variant="fullWidth">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8 }}
-          className="text-center space-y-8"
-        >
+        <div className="text-center space-y-8">
           <div className="space-y-6">
             <h2 className="text-4xl md:text-5xl font-bold text-black dark:text-white text-center">
               Resume
@@ -376,7 +353,7 @@ export default function Home() {
             </div>
           </div>
           {/* Inline résumé — desktop/tablet only. Mobile gets the View Résumé link above. */}
-          <div className="hidden md:block bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-2xl p-4 border border-black/10 dark:border-white/10 shadow-lg max-w-4xl mx-auto relative">
+          <div className="hidden md:block bg-white/70 dark:bg-white/[0.04] rounded-2xl p-4 border border-black/10 dark:border-white/10 shadow-lg max-w-4xl mx-auto relative">
             <iframe
               src="https://jonathankerth.github.io/resume_plain/"
               className="border-0 rounded-xl w-full shadow-lg relative z-10"
@@ -398,20 +375,14 @@ export default function Home() {
               </span>
             </div>
           </div>
-        </motion.div>
+        </div>
       </Section>
 
       <SectionDivider variant="wave" />
 
       {/* Featured Work — single flagship product */}
       <section id="projects" className="py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8 }}
-          className="max-w-6xl mx-auto px-6 md:px-12 space-y-10"
-        >
+        <div className="max-w-6xl mx-auto px-6 md:px-12 space-y-10">
           <div className="text-center">
             <h2 className="text-4xl md:text-5xl font-bold text-black dark:text-white">
               Toffee Links
@@ -419,32 +390,22 @@ export default function Home() {
           </div>
 
           <FeaturedProject project={featuredProject} />
-        </motion.div>
+        </div>
       </section>
 
       <SectionDivider variant="wave" />
 
       {/* Tech Stack Section */}
       <Section id="tech-stack" variant="compact">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8 }}
-          className="text-center space-y-8"
-        >
+        <div className="text-center space-y-8">
           <h2 className="text-4xl md:text-5xl font-bold text-black dark:text-white mb-8">
             Tech Stack
           </h2>
           <div className="space-y-8">
             {techStackSections.map((section, sectionIndex) => (
-              <motion.div
+              <div
                 key={section.title}
                 className="space-y-3"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.5, delay: sectionIndex * 0.1 }}
               >
                 <h3 className="text-sm font-semibold tracking-widest uppercase text-black/60 dark:text-white/60 text-left">
                   {section.title}
@@ -456,7 +417,7 @@ export default function Home() {
                       href={tech.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-xl px-4 py-3 border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all duration-300 hover:bg-white dark:hover:bg-white/[0.08] hover:scale-[1.03] hover:-translate-y-0.5 h-16 flex items-center justify-center"
+                      className="group bg-white/70 dark:bg-white/[0.04] rounded-xl px-4 py-3 border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all duration-300 hover:bg-white dark:hover:bg-white/[0.08] hover:scale-[1.03] hover:-translate-y-0.5 h-16 flex items-center justify-center"
                     >
                       <div className="text-black/80 dark:text-white/80 font-medium text-sm group-hover:text-black dark:group-hover:text-white transition-colors duration-300 text-center leading-snug">
                         {tech.name}
@@ -464,10 +425,10 @@ export default function Home() {
                     </a>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </Section>
 
     </SPALayout>

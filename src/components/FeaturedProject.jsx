@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { FaArrowRight } from 'react-icons/fa6'
 
@@ -10,11 +9,7 @@ import { FaArrowRight } from 'react-icons/fa6'
 // embedded. The image links out to the live product.
 const FeaturedProject = ({ project }) => {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    <article
       className="relative grid md:grid-cols-2 gap-0 rounded-3xl overflow-hidden bg-white/85 dark:bg-white/[0.04] border border-black/[0.08] dark:border-white/10"
       style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.06)' }}
     >
@@ -122,7 +117,7 @@ const FeaturedProject = ({ project }) => {
           )}
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }
 
