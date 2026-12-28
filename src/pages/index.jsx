@@ -316,7 +316,8 @@ export default function Home() {
               <div className="bg-white/70 dark:bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 border border-black/10 dark:border-white/10">
                 <p className="text-lg text-black/70 dark:text-white/70 leading-relaxed">
                   Outside of work, I&apos;m a 3D printer hobbyist, runner,
-                  general nerd, home chef, pet parent, and traveler.
+                  general nerd, home chef, pet parent, and traveler who has
+                  been to all seven continents.
                 </p>
               </div>
             </motion.div>
