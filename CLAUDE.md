@@ -17,7 +17,7 @@ Single-page Next.js **Pages Router** site. The entire site lives in `src/pages/i
 
 `src/pages/_document.js` contains an **inline pre-paint script** that reads `localStorage.theme` and sets `html.dark` before React hydrates — this prevents a light/dark flicker. The same logic is mirrored at runtime by `src/components/useTheme.js`. If you change the storage key or class strategy, update both places or you will reintroduce the flicker.
 
-`src/components/SPALayout.jsx` is the canonical layout wrapper. SPALayout gates heavy visual enhancements (currently `IntroAnimation` — gsap) behind a `useEffect` that disables them when `prefers-reduced-motion`, `navigator.connection.saveData`, or `effectiveType` indicates a slow connection. It is loaded via `next/dynamic` with `ssr: false`. Preserve this gating when adding new heavy visuals — don't import gsap or similar libraries statically at the top of a component.
+`src/components/SPALayout.jsx` is the layout wrapper (navbar, progress bar, footer, back-to-top button). Load any new heavy visual via `next/dynamic` with `ssr: false`, and skip it for `prefers-reduced-motion`, `saveData` and slow connections.
 
 Styling is **Tailwind with `darkMode: 'class'`**. Global rules (CSS variables `--bg-base` and `--fg-base`, scrollbar theming, background gradients, the CSS-only scroll progress bar) live in `globals.css` at the repo root (not in `src/`).
 
@@ -30,6 +30,5 @@ This is a JS project with `jsconfig.json` (`allowJs`, `checkJs: false`) — ther
 ## Conventions worth knowing
 
 - The pre-paint theme script in `_document.js` and `useTheme.js` are paired — change them together.
-- New visually-heavy components should be `dynamic(..., { ssr: false })` and gated through SPALayout's `enableEnhancements` flag, not unconditionally rendered.
 - Adding a section: add a new `<Section id="...">` block in `index.jsx` and add `{ href: '#id', label: '...' }` to `navLinks` in `Navbar.jsx`. The Navbar's scroll-spy observes section IDs directly.
 - Deploys to Vercel; `@vercel/analytics` only mounts when `NEXT_PUBLIC_VERCEL_URL` is set (i.e. on Vercel, not locally).

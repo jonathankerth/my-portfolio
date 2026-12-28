@@ -1,58 +1,9 @@
-import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import dynamic from 'next/dynamic'
 import Navbar from './Navbar.jsx'
 import ScrollProgress from './ScrollProgress'
 import ScrollToTop from './ScrollToTop'
 
-// Intro animation — no SSR (uses gsap + sessionStorage)
-const IntroAnimation = dynamic(() => import('./IntroAnimation'), {
-  ssr: false,
-  loading: () => null,
-})
-
 const SPALayout = ({ children }) => {
-  const [enableEnhancements, setEnableEnhancements] = useState(false)
-  const [introComplete, setIntroComplete] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return sessionStorage.getItem('portfolio-intro-shown') === 'true'
-  })
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const prefersReducedMotion =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    const connection = navigator?.connection
-    const saveData = Boolean(connection?.saveData)
-    const effectiveType = connection?.effectiveType
-    const isSlowConnection =
-      effectiveType === 'slow-2g' || effectiveType === '2g' || effectiveType === '3g'
-
-    if (prefersReducedMotion || saveData || isSlowConnection) {
-      setEnableEnhancements(false)
-      setIntroComplete(true)
-      return
-    }
-
-    const enable = () => setEnableEnhancements(true)
-
-    if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(enable, { timeout: 1500 })
-      return () => window.cancelIdleCallback?.(id)
-    }
-
-    const t = window.setTimeout(enable, 600)
-    return () => window.clearTimeout(t)
-  }, [])
-
-  const handleIntroComplete = () => {
-    sessionStorage.setItem('portfolio-intro-shown', 'true')
-    setIntroComplete(true)
-  }
-
   return (
     <div className="relative min-h-screen animated-gradient overflow-hidden">
       {/* Skip navigation link for accessibility */}
@@ -62,11 +13,6 @@ const SPALayout = ({ children }) => {
       >
         Skip to main content
       </a>
-
-      {/* Intro animation overlay — only on first visit per session */}
-      {enableEnhancements && !introComplete && (
-        <IntroAnimation onComplete={handleIntroComplete} />
-      )}
 
       {/* Soft decorative shapes — gradients, since blur filters are costly to draw */}
       <div className="soft-shape absolute -top-48 -left-48 w-[640px] h-[640px] z-0" aria-hidden="true" />
