@@ -21,11 +21,15 @@ import resumePreview from '../../public/resume-2026-11-28.png'
 const resumePdf =
   'https://jonathankerth-resume.s3.us-west-2.amazonaws.com/Jonathan-Gallardo-Kerth-Resume.pdf?v=2026-11-28'
 
+// Shown in search results and link previews
+const siteDescription =
+  'Full-stack developer in Portland, Oregon, building web apps with React, Next.js, TypeScript, Python and AWS. Currently at Portland General Electric.'
+
 const ImageCarousel = dynamic(() => import('../components/ImageCarousel'), {
   ssr: false,
   loading: () => (
     <div
-      className="w-full bg-white/40 rounded-lg border border-black/10"
+      className="w-full bg-white/40 dark:bg-white/[0.04] rounded-2xl border border-black/10 dark:border-white/10"
       style={{ aspectRatio: '4 / 3' }}
       aria-label="Loading photo carousel"
       role="status"
@@ -169,7 +173,7 @@ export default function Home() {
         <title>Jonathan Gallardo-Kerth | Full-Stack Developer Portfolio</title>
         <meta
           name="description"
-          content="Full-Stack Developer based in Portland, Oregon. Co-owner and lead developer of Toffee Links, a live web app with a paid membership tier. Specializing in React, Next.js, TypeScript, Python, and AWS."
+          content={siteDescription}
         />
         <link rel="icon" href={catIconPath} />
         <link rel="apple-touch-icon" href={catIconPath} />
@@ -181,7 +185,7 @@ export default function Home() {
         {/* SEO: Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Jonathan Gallardo-Kerth | Full-Stack Developer" />
-        <meta property="og:description" content="Full-Stack Developer in Portland, Oregon. Co-owner & lead developer of Toffee Links, a live web app built with Next.js, TypeScript, and Python." />
+        <meta property="og:description" content={siteDescription} />
         <meta property="og:url" content="https://jonathankerth.com" />
         <meta property="og:site_name" content="Jonathan Gallardo-Kerth Portfolio" />
         <meta property="og:locale" content="en_US" />
@@ -189,7 +193,7 @@ export default function Home() {
         {/* SEO: Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Jonathan Gallardo-Kerth | Full-Stack Developer" />
-        <meta name="twitter:description" content="Full-Stack Developer in Portland, Oregon. Co-owner & lead developer of Toffee Links, a live web app with a paid membership tier." />
+        <meta name="twitter:description" content={siteDescription} />
         <meta name="twitter:creator" content="@jonathankerth" />
 
         {/* SEO: Additional meta */}
@@ -298,10 +302,13 @@ export default function Home() {
             <div className="space-y-6">
               <div className="bg-white/70 dark:bg-white/[0.04] rounded-2xl p-6 border border-black/10 dark:border-white/10">
                 <p className="text-lg text-black/70 dark:text-white/70 leading-relaxed">
-                  I&apos;m a developer based in Portland, Oregon, working
-                  mostly in JavaScript and Python. Outside of work, my main
-                  focus is Toffee Links, an Everton transfer-rumours site I
-                  co-own.
+                  I&apos;m a full-stack developer based in Portland, Oregon,
+                  working mostly in JavaScript and Python. At Portland General
+                  Electric, I build internal tools that track, build, and
+                  predict the crews needed for ongoing grid maintenance and
+                  outage support, including storm resource prediction. Outside of work,
+                  my main focus is Toffee Links, an Everton transfer-rumours
+                  site I co&#8209;own.
                 </p>
               </div>
               <div className="bg-white/70 dark:bg-white/[0.04] rounded-2xl p-6 border border-black/10 dark:border-white/10">

@@ -61,7 +61,7 @@ const ImageCarousel = () => {
   }
 
   return (
-    <div className="flex justify-center items-center p-4 rounded-lg bg-white bg-opacity-40 w-full" role="region" aria-label="Photo carousel">
+    <div className="flex justify-center items-center p-4 rounded-2xl bg-white/40 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 w-full" role="region" aria-label="Photo carousel">
       <Carousel {...carouselProps} className="w-full">
         {images.map((image, index) => (
           <div key={index} className="flex justify-center items-center w-full">
