@@ -17,9 +17,11 @@ Single-page Next.js **Pages Router** site. The entire site lives in `src/pages/i
 
 `src/pages/_document.js` contains an **inline pre-paint script** that reads `localStorage.theme` and sets `html.dark` before React hydrates — this prevents a light/dark flicker. The same logic is mirrored at runtime by `src/components/useTheme.js`. If you change the storage key or class strategy, update both places or you will reintroduce the flicker.
 
-`src/components/SPALayout.jsx` is the canonical layout wrapper. `Layout.jsx` is an older glass-card wrapper that is **not used** by `index.jsx`; do not assume it is the active layout. SPALayout gates heavy visual enhancements (`CustomCursor`, `IntroAnimation` — gsap) behind a `useEffect` that disables them when `prefers-reduced-motion`, `navigator.connection.saveData`, or `effectiveType` indicates a slow connection. Both are loaded via `next/dynamic` with `ssr: false`. Preserve this gating when adding new heavy visuals — don't import gsap or similar libraries statically at the top of a component.
+`src/components/SPALayout.jsx` is the canonical layout wrapper. SPALayout gates heavy visual enhancements (currently `IntroAnimation` — gsap) behind a `useEffect` that disables them when `prefers-reduced-motion`, `navigator.connection.saveData`, or `effectiveType` indicates a slow connection. It is loaded via `next/dynamic` with `ssr: false`. Preserve this gating when adding new heavy visuals — don't import gsap or similar libraries statically at the top of a component.
 
-Styling is **Tailwind with `darkMode: 'class'`**. Custom palette and animations live in `tailwind.config.js`; global rules (CSS variables `--bg-base`, `--fg-base`, `--rail-fade`, the horizontal projects rail, scrollbar theming, animated gradient background) live in `globals.css` at the repo root (not in `src/`). The projects rail uses `contain: layout paint` on cards and `will-change: scroll-position` on the container for smooth horizontal scroll on trackpads — these are intentional perf hints, not cruft.
+Styling is **Tailwind with `darkMode: 'class'`**. Global rules (CSS variables `--bg-base` and `--fg-base`, scrollbar theming, background gradients, the CSS-only scroll progress bar) live in `globals.css` at the repo root (not in `src/`).
+
+**Scroll smoothness is deliberate.** Don't add scroll-triggered entrance animations, `backdrop-blur`, always-running canvases, per-frame scroll listeners, or hover effects that move or resize things (Chrome applies hover when scrolling stops, which reads as a jump). Use `IntersectionObserver` for scroll-dependent state.
 
 `next.config.js` allow-lists four remote image hostnames (`api.checklyhq.com`, three S3 buckets) and sets immutable cache headers for static assets plus a strict set of security headers. Adding images from a new host requires adding that host to `remotePatterns`.
 
@@ -28,7 +30,6 @@ This is a JS project with `jsconfig.json` (`allowJs`, `checkJs: false`) — ther
 ## Conventions worth knowing
 
 - The pre-paint theme script in `_document.js` and `useTheme.js` are paired — change them together.
-- `src/components/Layout.jsx` is dead-ish; the live layout is `SPALayout.jsx`. Don't restore `Layout` without a reason.
 - New visually-heavy components should be `dynamic(..., { ssr: false })` and gated through SPALayout's `enableEnhancements` flag, not unconditionally rendered.
-- Adding a section: add a new `<Section id="...">` block in `index.jsx` and add `{ href: '#id', label: '...' }` to `navLinks` in `Navbar.jsx`. The Navbar's scroll-spy reads section IDs directly.
+- Adding a section: add a new `<Section id="...">` block in `index.jsx` and add `{ href: '#id', label: '...' }` to `navLinks` in `Navbar.jsx`. The Navbar's scroll-spy observes section IDs directly.
 - Deploys to Vercel; `@vercel/analytics` only mounts when `NEXT_PUBLIC_VERCEL_URL` is set (i.e. on Vercel, not locally).

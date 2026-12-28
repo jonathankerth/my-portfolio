@@ -36,7 +36,6 @@ const ImageCarousel = () => {
     stopOnHover: true,
     transitionTime: 500,
     swipeable: true,
-    dynamicHeight: true,
     renderArrowPrev: (onClickHandler, hasPrev) =>
       hasPrev && (
         <button

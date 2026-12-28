@@ -5,12 +5,6 @@ import Navbar from './Navbar.jsx'
 import ScrollProgress from './ScrollProgress'
 import ScrollToTop from './ScrollToTop'
 
-// Custom cursor — desktop only, no SSR
-const CustomCursor = dynamic(() => import('./CustomCursor'), {
-  ssr: false,
-  loading: () => null,
-})
-
 // Intro animation — no SSR (uses gsap + sessionStorage)
 const IntroAnimation = dynamic(() => import('./IntroAnimation'), {
   ssr: false,
@@ -74,12 +68,9 @@ const SPALayout = ({ children }) => {
         <IntroAnimation onComplete={handleIntroComplete} />
       )}
 
-      {/* Custom cursor — replaces native cursor on desktop */}
-      {enableEnhancements && <CustomCursor />}
-
-      {/* Blurred decorative shapes */}
-      <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-black/5 dark:bg-white/[0.04] rounded-full blur-3xl opacity-60 z-0" aria-hidden="true"></div>
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-black/5 dark:bg-white/[0.04] rounded-full blur-2xl opacity-40 z-0" aria-hidden="true"></div>
+      {/* Soft decorative shapes — gradients, since blur filters are costly to draw */}
+      <div className="soft-shape absolute -top-48 -left-48 w-[640px] h-[640px] z-0" aria-hidden="true" />
+      <div className="soft-shape absolute -bottom-16 -right-16 w-[500px] h-[500px] z-0" aria-hidden="true" />
       <motion.div
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}

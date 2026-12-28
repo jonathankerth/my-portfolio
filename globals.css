@@ -5,13 +5,11 @@
 :root {
   --bg-base: #f4f1ea;
   --fg-base: #111111;
-  --rail-fade: #f4f1ea;
 }
 
 html.dark {
   --bg-base: #0f0f10;
   --fg-base: #ededed;
-  --rail-fade: #0f0f10;
   color-scheme: dark;
 }
 
@@ -24,64 +22,6 @@ body {
   color: var(--fg-base);
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Hide scrollbar but keep scroll functionality */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* Horizontal project rail — full-bleed, GPU-isolated for smooth trackpad scroll. */
-.projects-rail {
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  overscroll-behavior-y: auto;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y;
-  will-change: scroll-position;
-  transform: translateZ(0);
-}
-
-.projects-rail-card {
-  contain: layout paint;
-}
-
-.rail-fade-left {
-  background: linear-gradient(to right, var(--rail-fade), transparent);
-}
-
-.rail-fade-right {
-  background: linear-gradient(to left, var(--rail-fade), transparent);
-}
-
-/* Animations */
-.fade-in {
-  animation: fadeIn 0.5s ease-in;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Hover effects */
-.hover-scale {
-  transition: transform 0.3s ease;
-}
-
-.hover-scale:hover {
-  transform: scale(1.05);
 }
 
 /* Custom scrollbar */
@@ -114,106 +54,6 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   background: #555557;
 }
 
-/* Navigation transitions */
-.nav-link {
-  position: relative;
-  transition: color 0.3s ease;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: rgba(255, 255, 255, 0.7);
-  transition: width 0.3s ease;
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-/* Section transitions */
-.section-enter {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.section-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.5s,
-    transform 0.5s;
-}
-
-/* Card hover effects */
-.card {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-/* Loading animations */
-.loading-spin {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Mobile menu animations */
-.mobile-menu-enter {
-  opacity: 0;
-  transform: translateY(-10px);
-}
-
-.mobile-menu-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
-}
-
-.mobile-menu-exit {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.mobile-menu-exit-active {
-  opacity: 0;
-  transform: translateY(-10px);
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
-}
-
-@keyframes gradient-move {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
 .animated-gradient {
   background:
     radial-gradient(circle at top, rgba(0, 0, 0, 0.06) 0%, transparent 55%),
@@ -243,118 +83,33 @@ html.dark .animated-gradient {
     var(--bg-base);
 }
 
-/* Enhanced glassmorphism effects */
-.glass-effect {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+/* Soft decorative background shapes */
+.soft-shape {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.03), transparent);
 }
 
-.glass-effect-hover {
-  transition: all 0.3s ease;
+html.dark .soft-shape {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.024), transparent);
 }
 
-.glass-effect-hover:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+/* Reading progress bar, tied to page scroll. Hidden where unsupported. */
+.scroll-progress {
+  display: none;
 }
 
-/* Smooth section transitions */
-.section-transition {
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Enhanced card animations */
-.card-hover {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card-hover:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
-
-/* Text gradient animations */
-.text-gradient {
-  background: linear-gradient(45deg, #60a5fa, #a78bfa, #fb7185);
-  background-size: 200% 200%;
-  animation: gradient-text 3s ease infinite;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@keyframes gradient-text {
-  0% {
-    background-position: 0% 50%;
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
   }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+  to {
+    transform: scaleX(1);
   }
 }
 
-/* Button glow effects */
-.button-glow {
-  position: relative;
-  overflow: hidden;
-}
-
-.button-glow::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.5s;
-}
-
-.button-glow:hover::before {
-  left: 100%;
-}
-
-/* Floating animation */
-@keyframes float {
-  0% {
-    transform: translateY(0px);
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
   }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.floating {
-  animation: float 3s ease-in-out infinite;
-}
-
-/* Pulse animation for loading states */
-@keyframes pulse-subtle {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.pulse-subtle {
-  animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

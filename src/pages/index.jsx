@@ -33,139 +33,136 @@ const ImageCarousel = dynamic(() => import('../components/ImageCarousel'), {
   ),
 })
 
+const catIconPath = '/white_cat_favicon.png'
+
+const featuredProject = {
+  id: 15,
+  title: 'Toffee Links',
+  role: 'Co-owner & lead developer',
+  description:
+    'An Everton F.C. transfer-rumour tracker with a paid membership tier and real users. A Python scanner ingests tweets from a curated reporter list, enriches each player with SportMonks v3 data (bio, season stats, preferred foot) and Anthropic-powered fallbacks, then routes everything through an admin approval queue before it goes public. I designed and built the whole thing solo, as a two-repo, full-stack app.',
+  stack: [
+    'Next.js 15',
+    'TypeScript',
+    'Python',
+    'Firebase / Firestore',
+    'Stripe',
+    'SportMonks v3 API',
+    'Anthropic API',
+    'Vercel & GCP',
+  ],
+  highlights: [
+    'Paid membership tier, unlocked via Stripe checkout',
+    'Automated tweet-ingestion → enrichment → moderation pipeline',
+    'Isolated staging + production environments with nightly backups and point-in-time recovery',
+  ],
+  link2: 'https://www.toffeelinks.app/',
+  image: '/toffeelinks-preview.png',
+}
+
+const techStackSections = [
+  {
+    title: 'Frontend',
+    items: [
+      { name: 'TypeScript', url: 'https://www.typescriptlang.org/' },
+      {
+        name: 'JavaScript',
+        url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+      },
+      { name: 'React', url: 'https://react.dev/' },
+      { name: 'Next.js', url: 'https://nextjs.org/' },
+      { name: 'Angular', url: 'https://angular.io/' },
+      { name: 'React Native', url: 'https://reactnative.dev/' },
+      { name: 'Vite', url: 'https://vitejs.dev/' },
+      { name: 'Redux Toolkit', url: 'https://redux-toolkit.js.org/' },
+      { name: 'Tailwind CSS', url: 'https://tailwindcss.com/' },
+      { name: 'Material UI', url: 'https://mui.com/' },
+      { name: 'Figma', url: 'https://www.figma.com/' },
+    ],
+  },
+  {
+    title: 'Backend & APIs',
+    items: [
+      { name: 'Node.js', url: 'https://nodejs.org/' },
+      { name: 'Express', url: 'https://expressjs.com/' },
+      { name: 'Python', url: 'https://www.python.org/' },
+      { name: 'Flask', url: 'https://flask.palletsprojects.com/' },
+      { name: 'Firebase', url: 'https://firebase.google.com/' },
+      { name: 'OAuth', url: 'https://oauth.net/2/' },
+      { name: 'Stripe', url: 'https://stripe.com/docs' },
+      {
+        name: 'Spotify API',
+        url: 'https://developer.spotify.com/documentation/web-api',
+      },
+      {
+        name: 'Discord API',
+        url: 'https://discord.com/developers/docs/intro',
+      },
+    ],
+  },
+  {
+    title: 'AI & LLM',
+    items: [
+      { name: 'Anthropic API', url: 'https://docs.claude.com/' },
+      { name: 'Claude Code', url: 'https://claude.com/claude-code' },
+      { name: 'OpenAI API', url: 'https://platform.openai.com/docs' },
+      { name: 'MCP', url: 'https://modelcontextprotocol.io/' },
+      { name: 'Ollama', url: 'https://ollama.com/' },
+      { name: 'Kiro', url: 'https://kiro.dev/' },
+    ],
+  },
+  {
+    title: 'Cloud & Data',
+    items: [
+      { name: 'AWS', url: 'https://aws.amazon.com/' },
+      { name: 'GCP', url: 'https://cloud.google.com/' },
+      { name: 'AWS Lambda', url: 'https://aws.amazon.com/lambda/' },
+      { name: 'API Gateway', url: 'https://aws.amazon.com/api-gateway/' },
+      { name: 'Cognito', url: 'https://aws.amazon.com/cognito/' },
+      { name: 'S3', url: 'https://aws.amazon.com/s3/' },
+      { name: 'DynamoDB', url: 'https://aws.amazon.com/dynamodb/' },
+      { name: 'RDS', url: 'https://aws.amazon.com/rds/' },
+      { name: 'Firestore', url: 'https://firebase.google.com/docs/firestore' },
+      {
+        name: 'SQL',
+        url: 'https://www.postgresql.org/docs/current/sql.html',
+      },
+      { name: 'MongoDB', url: 'https://www.mongodb.com/' },
+      { name: 'Snowflake', url: 'https://www.snowflake.com/' },
+      { name: 'Docker', url: 'https://www.docker.com/' },
+      { name: 'Kubernetes', url: 'https://kubernetes.io/' },
+      { name: 'Terraform', url: 'https://www.terraform.io/' },
+    ],
+  },
+  {
+    title: 'DevOps & Tooling',
+    items: [
+      { name: 'Vercel', url: 'https://vercel.com/' },
+      { name: 'Jenkins', url: 'https://www.jenkins.io/' },
+      { name: 'GitHub Actions', url: 'https://github.com/features/actions' },
+      { name: 'Playwright', url: 'https://playwright.dev/' },
+      { name: 'Vitest', url: 'https://vitest.dev/' },
+      { name: 'Jest', url: 'https://jestjs.io/' },
+      { name: 'Lighthouse CI', url: 'https://github.com/GoogleChrome/lighthouse-ci' },
+      { name: 'Cucumber', url: 'https://cucumber.io/' },
+      { name: 'Jira', url: 'https://www.atlassian.com/software/jira' },
+    ],
+  },
+]
+
+const SocialLink = ({ href, icon: Icon, label }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={label}
+    className="group p-3 rounded-full bg-white/70 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 hover:bg-white dark:hover:bg-white/[0.12] hover:border-black/20 dark:hover:border-white/20 transition-colors duration-300"
+  >
+    <Icon className="text-2xl text-black/80 dark:text-white/80 group-hover:text-black dark:group-hover:text-white transition-colors duration-300" aria-hidden="true" />
+  </a>
+)
+
 export default function Home() {
-  const catIconPath = '/white_cat_favicon.png'
-
-  const featuredProject = {
-    id: 15,
-    title: 'Toffee Links',
-    role: 'Co-owner & lead developer',
-    description:
-      'An Everton F.C. transfer-rumour tracker with a paid membership tier and real users. A Python scanner ingests tweets from a curated reporter list, enriches each player with SportMonks v3 data (bio, season stats, preferred foot) and Anthropic-powered fallbacks, then routes everything through an admin approval queue before it goes public. I designed and built the whole thing solo, as a two-repo, full-stack app.',
-    stack: [
-      'Next.js 15',
-      'TypeScript',
-      'Python',
-      'Firebase / Firestore',
-      'Stripe',
-      'SportMonks v3 API',
-      'Anthropic API',
-      'Vercel & GCP',
-    ],
-    highlights: [
-      'Paid membership tier, unlocked via Stripe checkout',
-      'Automated tweet-ingestion → enrichment → moderation pipeline',
-      'Isolated staging + production environments with nightly backups and point-in-time recovery',
-    ],
-    link2: 'https://www.toffeelinks.app/',
-    image: '/toffeelinks-preview.png',
-  }
-
-  const techStackSections = [
-    {
-      title: 'Frontend',
-      items: [
-        { name: 'TypeScript', url: 'https://www.typescriptlang.org/' },
-        {
-          name: 'JavaScript',
-          url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
-        },
-        { name: 'React', url: 'https://react.dev/' },
-        { name: 'Next.js', url: 'https://nextjs.org/' },
-        { name: 'Angular', url: 'https://angular.io/' },
-        { name: 'React Native', url: 'https://reactnative.dev/' },
-        { name: 'Vite', url: 'https://vitejs.dev/' },
-        { name: 'Redux Toolkit', url: 'https://redux-toolkit.js.org/' },
-        { name: 'Tailwind CSS', url: 'https://tailwindcss.com/' },
-        { name: 'Material UI', url: 'https://mui.com/' },
-        { name: 'Figma', url: 'https://www.figma.com/' },
-      ],
-    },
-    {
-      title: 'Backend & APIs',
-      items: [
-        { name: 'Node.js', url: 'https://nodejs.org/' },
-        { name: 'Express', url: 'https://expressjs.com/' },
-        { name: 'Python', url: 'https://www.python.org/' },
-        { name: 'Flask', url: 'https://flask.palletsprojects.com/' },
-        { name: 'Firebase', url: 'https://firebase.google.com/' },
-        { name: 'OAuth', url: 'https://oauth.net/2/' },
-        { name: 'Stripe', url: 'https://stripe.com/docs' },
-        {
-          name: 'Spotify API',
-          url: 'https://developer.spotify.com/documentation/web-api',
-        },
-        {
-          name: 'Discord API',
-          url: 'https://discord.com/developers/docs/intro',
-        },
-      ],
-    },
-    {
-      title: 'AI & LLM',
-      items: [
-        { name: 'Anthropic API', url: 'https://docs.claude.com/' },
-        { name: 'Claude Code', url: 'https://claude.com/claude-code' },
-        { name: 'OpenAI API', url: 'https://platform.openai.com/docs' },
-        { name: 'MCP', url: 'https://modelcontextprotocol.io/' },
-        { name: 'Ollama', url: 'https://ollama.com/' },
-        { name: 'Kiro', url: 'https://kiro.dev/' },
-      ],
-    },
-    {
-      title: 'Cloud & Data',
-      items: [
-        { name: 'AWS', url: 'https://aws.amazon.com/' },
-        { name: 'GCP', url: 'https://cloud.google.com/' },
-        { name: 'AWS Lambda', url: 'https://aws.amazon.com/lambda/' },
-        { name: 'API Gateway', url: 'https://aws.amazon.com/api-gateway/' },
-        { name: 'Cognito', url: 'https://aws.amazon.com/cognito/' },
-        { name: 'S3', url: 'https://aws.amazon.com/s3/' },
-        { name: 'DynamoDB', url: 'https://aws.amazon.com/dynamodb/' },
-        { name: 'RDS', url: 'https://aws.amazon.com/rds/' },
-        { name: 'Firestore', url: 'https://firebase.google.com/docs/firestore' },
-        {
-          name: 'SQL',
-          url: 'https://www.postgresql.org/docs/current/sql.html',
-        },
-        { name: 'MongoDB', url: 'https://www.mongodb.com/' },
-        { name: 'Snowflake', url: 'https://www.snowflake.com/' },
-        { name: 'Docker', url: 'https://www.docker.com/' },
-        { name: 'Kubernetes', url: 'https://kubernetes.io/' },
-        { name: 'Terraform', url: 'https://www.terraform.io/' },
-      ],
-    },
-    {
-      title: 'DevOps & Tooling',
-      items: [
-        { name: 'Vercel', url: 'https://vercel.com/' },
-        { name: 'Jenkins', url: 'https://www.jenkins.io/' },
-        { name: 'GitHub Actions', url: 'https://github.com/features/actions' },
-        { name: 'Playwright', url: 'https://playwright.dev/' },
-        { name: 'Vitest', url: 'https://vitest.dev/' },
-        { name: 'Jest', url: 'https://jestjs.io/' },
-        { name: 'Lighthouse CI', url: 'https://github.com/GoogleChrome/lighthouse-ci' },
-        { name: 'Cucumber', url: 'https://cucumber.io/' },
-        { name: 'Jira', url: 'https://www.atlassian.com/software/jira' },
-      ],
-    },
-  ]
-
-  const SocialLink = ({ href, icon: Icon, label }) => (
-    <motion.a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="group relative p-3 rounded-full bg-white/70 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all duration-300"
-      whileHover={{ scale: 1.1, y: -2 }}
-      whileTap={{ scale: 0.95 }}
-    >
-      <Icon className="text-2xl text-black/80 dark:text-white/80 group-hover:text-black dark:group-hover:text-white transition-colors duration-300" aria-hidden="true" />
-      <div className="absolute inset-0 bg-black/5 dark:bg-white/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
-    </motion.a>
-  )
-
   return (
     <SPALayout>
       <Head>
@@ -289,7 +286,7 @@ export default function Home() {
         </motion.div>
       </Section>
 
-      <SectionDivider variant="wave" />
+      <SectionDivider />
 
       {/* About Section */}
       <Section id="about">
@@ -312,9 +309,9 @@ export default function Home() {
                   Outside of software engineering, I&apos;m a home lab
                   enthusiast, 3D printer tinkerer, runner, general nerd, home
                   chef, pet parent, and traveler who has been to all seven
-                  continents. My home lab
-                  runs two NAS servers, one for photo backups and one that
-                  keeps my security camera footage stored locally.
+                  continents. My home lab runs two NAS servers, one for photo
+                  backups and one that keeps my security camera footage stored
+                  locally.
                 </p>
               </div>
             </div>
@@ -325,7 +322,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <SectionDivider variant="wave" />
+      <SectionDivider />
 
       {/* Resume Section */}
       <Section id="resume" variant="fullWidth">
@@ -339,7 +336,7 @@ export default function Home() {
                 href={resumePdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black text-sm font-semibold tracking-wide transition-all duration-300 hover:bg-black/85 dark:hover:bg-white/90 hover:-translate-y-0.5 shadow-md hover:shadow-lg"
+                className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black text-sm font-semibold tracking-wide transition-all duration-300 hover:bg-black/85 dark:hover:bg-white/90 shadow-md hover:shadow-lg"
                 download
                 aria-label="Download Jonathan Gallardo-Kerth's resume as PDF"
               >
@@ -379,7 +376,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <SectionDivider variant="wave" />
+      <SectionDivider />
 
       {/* Featured Work — single flagship product */}
       <section id="projects" className="py-16">
@@ -394,7 +391,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionDivider variant="wave" />
+      <SectionDivider />
 
       {/* Tech Stack Section */}
       <Section id="tech-stack" variant="compact">
@@ -418,7 +415,7 @@ export default function Home() {
                       href={tech.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group bg-white/70 dark:bg-white/[0.04] rounded-xl px-4 py-3 border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all duration-300 hover:bg-white dark:hover:bg-white/[0.08] hover:scale-[1.03] hover:-translate-y-0.5 h-16 flex items-center justify-center"
+                      className="group bg-white/70 dark:bg-white/[0.04] rounded-xl px-4 py-3 border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all duration-300 hover:bg-white dark:hover:bg-white/[0.08] h-16 flex items-center justify-center"
                     >
                       <div className="text-black/80 dark:text-white/80 font-medium text-sm group-hover:text-black dark:group-hover:text-white transition-colors duration-300 text-center leading-snug">
                         {tech.name}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaBars, FaTimes, FaCat } from 'react-icons/fa'
 import ThemeToggle from './ThemeToggle'
@@ -19,56 +19,41 @@ const Navbar = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
   }
 
+  // Scroll spy: a section is active while it crosses a thin band 20% down the
+  // viewport. Observing avoids measuring the layout on every scroll frame.
   useEffect(() => {
-    let rafId = null
-    const sectionIds = navLinks.map((link) => link.href.substring(1))
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const active = entries.find((entry) => entry.isIntersecting)
+        if (active) setActiveSection(active.target.id)
+      },
+      { rootMargin: '-20% 0px -79% 0px' }
+    )
+    navLinks.forEach(({ href }) => {
+      const section = document.querySelector(href)
+      if (section) observer.observe(section)
+    })
+    return () => observer.disconnect()
+  }, [])
 
-    const runCheck = () => {
-      rafId = null
-      if (isMobileMenuOpen) setIsMobileMenuOpen(false)
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const element = document.getElementById(sectionIds[i])
-        if (!element) continue
-        if (element.getBoundingClientRect().top <= 150) {
-          setActiveSection((prev) => (prev === sectionIds[i] ? prev : sectionIds[i]))
-          break
-        }
-      }
-    }
-
-    const handleScroll = () => {
-      if (rafId !== null) return
-      rafId = window.requestAnimationFrame(runCheck)
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      if (rafId !== null) window.cancelAnimationFrame(rafId)
-    }
+  // Close the mobile menu as soon as the page scrolls
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined
+    const close = () => setIsMobileMenuOpen(false)
+    window.addEventListener('scroll', close, { passive: true, once: true })
+    return () => window.removeEventListener('scroll', close)
   }, [isMobileMenuOpen])
 
+  // The navbar offset comes from scroll-padding-top in globals.css
   const scrollToSection = (e, href) => {
     e.preventDefault()
-    const element = document.querySelector(href)
-    if (!element) return
-    const offset = 80
-    const bodyRect = document.body.getBoundingClientRect().top
-    const elementRect = element.getBoundingClientRect().top
-    const elementPosition = elementRect - bodyRect
-    const offsetPosition = elementPosition - offset
-
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: 'smooth',
-    })
-
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
     setIsMobileMenuOpen(false)
   }
 
   return (
     <nav
-      className="fixed top-0 left-0 z-50 w-full bg-white/80 dark:bg-black/60 px-4 py-2.5 md:px-8 border-b border-black/10 dark:border-white/10 shadow-sm backdrop-blur-lg"
+      className="fixed top-0 left-0 z-50 w-full bg-white dark:bg-[#0a0a0b] px-4 py-2.5 md:px-8 border-b border-black/10 dark:border-white/10 shadow-sm"
       aria-label="Main navigation"
     >
       <div className="flex items-center justify-between max-w-6xl mx-auto">
@@ -140,7 +125,7 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.15 }}
-              className="absolute top-full left-0 right-0 bg-white/95 dark:bg-black/80 backdrop-blur-lg mt-0 py-3 px-4 shadow-lg border-b border-black/10 dark:border-white/10 flex flex-col gap-1 md:hidden"
+              className="absolute top-full left-0 right-0 bg-white dark:bg-[#0a0a0b] mt-0 py-3 px-4 shadow-lg border-b border-black/10 dark:border-white/10 flex flex-col gap-1 md:hidden"
             >
               {navLinks.map(({ href, label }) => {
                 const isActive = activeSection === href.substring(1)

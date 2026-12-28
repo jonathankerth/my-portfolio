@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import { FaArrowRight } from 'react-icons/fa6'
 
-// Single flagship product showcase. Unlike ProjectCard (the small rail card),
-// this is a wide two-column hero: a screenshot of the live site on one side,
+// Single flagship product showcase. A wide
+// two-column hero: a screenshot of the live site on one side,
 // role + stack + highlights on the other. We use a static screenshot rather
 // than an iframe because toffeelinks.app correctly sends X-Frame-Options:
 // DENY + CSP frame-ancestors 'none' (anti-clickjacking), so it can't be
@@ -26,12 +26,12 @@ const FeaturedProject = ({ project }) => {
             src={project.image}
             alt={`Screenshot of the live ${project.title} site`}
             fill
-            className="object-cover object-left-top transition-transform duration-500 group-hover/preview:scale-[1.02]"
+            className="object-cover object-left-top"
             sizes="(max-width: 768px) 100vw, 50vw"
             priority
           />
         )}
-        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover/preview:opacity-100">
+        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100">
           Open live site
           <FaArrowRight className="text-[9px]" aria-hidden="true" />
         </span>
