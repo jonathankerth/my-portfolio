@@ -34,7 +34,7 @@ export default function Home() {
     title: 'Toffee Links',
     role: 'Co-owner & lead developer',
     description:
-      'An Everton F.C. transfer-rumour tracker with a paid membership tier and real users. A Python scanner ingests tweets from a curated reporter list, enriches each player with SportMonks v3 data (bio, season stats, preferred foot) and Anthropic-powered fallbacks, then routes everything through an admin approval queue before it goes public. I designed and build the whole thing solo — a two-repo, full-stack architecture running in production.',
+      'An Everton F.C. transfer-rumour tracker with a paid membership tier and real users. A Python scanner ingests tweets from a curated reporter list, enriches each player with SportMonks v3 data (bio, season stats, preferred foot) and Anthropic-powered fallbacks, then routes everything through an admin approval queue before it goes public. I designed and built the whole thing solo, as a two-repo, full-stack app.',
     stack: [
       'Next.js 15',
       'TypeScript',
