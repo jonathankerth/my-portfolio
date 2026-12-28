@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import dynamic from 'next/dynamic'
 import SPALayout from '../components/SPALayout'
@@ -13,6 +14,12 @@ import {
   FaDownload,
 } from 'react-icons/fa'
 import { FaMeta, FaSquareXTwitter } from 'react-icons/fa6'
+import resumePreview from '../../public/resume-2026-11-28.png'
+
+// resumePreview is a picture of this PDF. When the PDF changes, re-export the
+// image under a new dated filename and bump ?v= here.
+const resumePdf =
+  'https://jonathankerth-resume.s3.us-west-2.amazonaws.com/Jonathan-Gallardo-Kerth-Resume.pdf?v=2026-11-28'
 
 const ImageCarousel = dynamic(() => import('../components/ImageCarousel'), {
   ssr: false,
@@ -329,7 +336,7 @@ export default function Home() {
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
-                href="https://jonathankerth-resume.s3.us-west-2.amazonaws.com/Jonathan-Gallardo-Kerth-Resume.pdf?v=2026-11-28"
+                href={resumePdf}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black text-sm font-semibold tracking-wide transition-all duration-300 hover:bg-black/85 dark:hover:bg-white/90 hover:-translate-y-0.5 shadow-md hover:shadow-lg"
@@ -339,9 +346,9 @@ export default function Home() {
                 <FaDownload className="text-sm" aria-hidden="true" />
                 <span>Download (PDF)</span>
               </a>
-              {/* Mobile-only inline view link — iframe is too cramped on phones */}
+              {/* Mobile-only inline view link — the preview is too small to read on phones */}
               <a
-                href="https://jonathankerth-resume.s3.us-west-2.amazonaws.com/Jonathan-Gallardo-Kerth-Resume.pdf?v=2026-11-28"
+                href={resumePdf}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="md:hidden inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white/70 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 text-sm font-medium text-black dark:text-white transition-all duration-300 hover:bg-white dark:hover:bg-white/[0.12]"
@@ -354,26 +361,20 @@ export default function Home() {
           </div>
           {/* Inline résumé — desktop/tablet only. Mobile gets the View Résumé link above. */}
           <div className="hidden md:block bg-white/70 dark:bg-white/[0.04] rounded-2xl p-4 border border-black/10 dark:border-white/10 shadow-lg max-w-4xl mx-auto relative">
-            <iframe
-              src="https://jonathankerth.github.io/resume_plain/"
-              className="border-0 rounded-xl w-full shadow-lg relative z-10"
-              style={{ aspectRatio: '8.5 / 11', width: '100%' }}
-              title="Jonathan Gallardo-Kerth's Resume"
-              loading="lazy"
-              sandbox="allow-scripts allow-same-origin"
-            />
-            {/* Fallback: shown only when the iframe never paints over it. */}
-            <div
-              className="absolute inset-4 flex flex-col items-center justify-center text-center p-8 pointer-events-none"
-              aria-hidden="true"
+            <a
+              href={resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Jonathan Gallardo-Kerth's resume PDF in a new tab"
+              className="block"
             >
-              <p className="text-sm text-black/50 dark:text-white/50 mb-3">
-                If the resume doesn&apos;t load,
-              </p>
-              <span className="text-sm font-semibold text-black dark:text-white">
-                use the Download Resume button above.
-              </span>
-            </div>
+              <Image
+                src={resumePreview}
+                alt="Preview of Jonathan Gallardo-Kerth's one-page resume"
+                className="w-full h-auto rounded-xl shadow-lg"
+                sizes="(max-width: 960px) 100vw, 864px"
+              />
+            </a>
           </div>
         </div>
       </Section>

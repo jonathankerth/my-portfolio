@@ -5,12 +5,6 @@ import Navbar from './Navbar.jsx'
 import ScrollProgress from './ScrollProgress'
 import ScrollToTop from './ScrollToTop'
 
-// Dynamically import heavy THREE.js particle background to reduce initial bundle
-const ParticleBackground = dynamic(() => import('./ParticleBackground'), {
-  ssr: false,
-  loading: () => null,
-})
-
 // Custom cursor — desktop only, no SSR
 const CustomCursor = dynamic(() => import('./CustomCursor'), {
   ssr: false,
@@ -86,7 +80,6 @@ const SPALayout = ({ children }) => {
       {/* Blurred decorative shapes */}
       <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-black/5 dark:bg-white/[0.04] rounded-full blur-3xl opacity-60 z-0" aria-hidden="true"></div>
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-black/5 dark:bg-white/[0.04] rounded-full blur-2xl opacity-40 z-0" aria-hidden="true"></div>
-      {enableEnhancements && <ParticleBackground />}
       <motion.div
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
