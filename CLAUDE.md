@@ -13,7 +13,7 @@ There are no tests in this repo. Don't claim test coverage; if a change needs ve
 
 ## Architecture
 
-Single-page Next.js **Pages Router** site. The entire site lives in `src/pages/index.jsx` (~26 KB) — Hero, About, Resume, Projects, Tech Stack are all anchor-linked `<Section id="...">` blocks inside one component. Navigation is in-page scroll, not Next routing. The `projects`, `techStackSections`, and social link arrays are inlined in this file; that is the source of truth for portfolio content. Edit content there, not by creating new pages or data files.
+Single-page Next.js **Pages Router** site. The entire site lives in `src/pages/index.jsx` (~26 KB) — Hero, About, Resume, Projects, Tech Stack are all anchor-linked `<Section id="...">` blocks inside one component. Navigation is in-page scroll, not Next routing. The `featuredProject`, `techStackSections`, and social link arrays are inlined in this file; that is the source of truth for portfolio content. Edit content there, not by creating new pages or data files.
 
 `src/pages/_document.js` contains an **inline pre-paint script** that reads `localStorage.theme` and sets `html.dark` before React hydrates — this prevents a light/dark flicker. The same logic is mirrored at runtime by `src/components/useTheme.js`. If you change the storage key or class strategy, update both places or you will reintroduce the flicker.
 

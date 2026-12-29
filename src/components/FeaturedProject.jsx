@@ -64,15 +64,18 @@ const FeaturedProject = ({ project }) => {
 
         {project.highlights?.length > 0 && (
           <ul className="mt-5 space-y-2">
-            {project.highlights.map((item) => (
+            {project.highlights.map(({ label, text }) => (
               <li
-                key={item}
+                key={label}
                 className="flex items-start gap-2.5 text-[13px] text-black/70 dark:text-white/70"
               >
                 <svg className="mt-0.5 w-4 h-4 flex-shrink-0 text-black/40 dark:text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-                <span>{item}</span>
+                <span>
+                  <strong className="font-semibold text-black dark:text-white">{label}:</strong>{' '}
+                  {text}
+                </span>
               </li>
             ))}
           </ul>

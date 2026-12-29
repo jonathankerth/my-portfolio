@@ -46,7 +46,7 @@ const featuredProject = {
   title: 'Toffee Links',
   role: 'Co-owner & lead developer',
   description:
-    'An Everton F.C. transfer-rumour tracker with a paid membership tier and real users. A Python scanner ingests tweets from a curated reporter list, enriches each player with SportMonks v3 data (bio, season stats, preferred foot) and Anthropic-powered fallbacks, then routes everything through an admin approval queue before it goes public. I designed and built the whole thing solo, as a two-repo, full-stack app.',
+    'An Everton transfer-rumour tracker, with AI built into the whole product. A Python pipeline pulls posts from X, and Claude reads each one, scores how reliable it is and picks out the players involved. The app adds player stats, then an admin approves each rumour before it goes public. I designed and built it solo.',
   stack: [
     'Next.js 15',
     'TypeScript',
@@ -58,9 +58,22 @@ const featuredProject = {
     'Vercel & GCP',
   ],
   highlights: [
-    'Paid membership tier, unlocked via Stripe checkout',
-    'Automated tweet-ingestion → enrichment → moderation pipeline',
-    'Isolated staging + production environments with nightly backups and point-in-time recovery',
+    {
+      label: 'Claude as the filter',
+      text: 'Scores every post from 1 to 5 for reliability and returns structured data. 7,000+ posts since August 2026.',
+    },
+    {
+      label: 'AI for fans',
+      text: 'Claude grades a fan\u2019s transfer plans like a sporting director, and fans can argue back over several rounds.',
+    },
+    {
+      label: 'Built to be trusted',
+      text: '4,500+ automated tests, including replays of past admin decisions through the AI pipeline.',
+    },
+    {
+      label: 'In real use',
+      text: '100 to 200 daily users in transfer windows, 16,000+ fan votes, and premium features for members through Stripe.',
+    },
   ],
   link2: 'https://www.toffeelinks.app/',
   image: '/toffeelinks-preview.png',
@@ -77,7 +90,6 @@ const techStackSections = [
       },
       { name: 'React', url: 'https://react.dev/' },
       { name: 'Next.js', url: 'https://nextjs.org/' },
-      { name: 'Angular', url: 'https://angular.io/' },
       { name: 'React Native', url: 'https://reactnative.dev/' },
       { name: 'Vite', url: 'https://vitejs.dev/' },
       { name: 'Redux Toolkit', url: 'https://redux-toolkit.js.org/' },
@@ -92,7 +104,6 @@ const techStackSections = [
       { name: 'Node.js', url: 'https://nodejs.org/' },
       { name: 'Express', url: 'https://expressjs.com/' },
       { name: 'Python', url: 'https://www.python.org/' },
-      { name: 'Flask', url: 'https://flask.palletsprojects.com/' },
       { name: 'Firebase', url: 'https://firebase.google.com/' },
       { name: 'OAuth', url: 'https://oauth.net/2/' },
       { name: 'Stripe', url: 'https://stripe.com/docs' },
@@ -128,15 +139,10 @@ const techStackSections = [
       { name: 'S3', url: 'https://aws.amazon.com/s3/' },
       { name: 'DynamoDB', url: 'https://aws.amazon.com/dynamodb/' },
       { name: 'RDS', url: 'https://aws.amazon.com/rds/' },
-      { name: 'Firestore', url: 'https://firebase.google.com/docs/firestore' },
-      {
-        name: 'SQL',
-        url: 'https://www.postgresql.org/docs/current/sql.html',
-      },
-      { name: 'MongoDB', url: 'https://www.mongodb.com/' },
+      { name: 'PostgreSQL', url: 'https://www.postgresql.org/' },
       { name: 'Snowflake', url: 'https://www.snowflake.com/' },
+      { name: 'MongoDB', url: 'https://www.mongodb.com/' },
       { name: 'Docker', url: 'https://www.docker.com/' },
-      { name: 'Kubernetes', url: 'https://kubernetes.io/' },
       { name: 'Terraform', url: 'https://www.terraform.io/' },
     ],
   },
