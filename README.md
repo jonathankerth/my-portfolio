@@ -1,21 +1,40 @@
-# Welcome to My Portfolio Website!
+# jonathankerth.com
 
-Thank you for visiting my portfolio website, where I showcase my skills and projects as a JavaScript software engineer based in Portland, Oregon. This website not only demonstrates my proficiency in software development but also serves as a reflection of my passion for creating engaging online experiences.
+My portfolio site: who I am, my resume, and [Toffee Links](https://www.toffeelinks.app/), the Everton transfer-rumour tracker I co-own and built.
 
-## Technologies Utilized
+**Live at [jonathankerth.com](https://www.jonathankerth.com)**
 
-My portfolio website is a testament to my expertise in several key technologies, including:
+![Preview card for jonathankerth.com](public/og-image.png)
 
--   **React**: Powering the dynamic user interface and interactivity.
--   **Next.js**: Ensuring optimal performance and SEO for a seamless user experience.
--   **Tailwind CSS**: Styling the website with a modern and responsive design.
--   **Node.js**: Supporting server-side rendering and backend functionality.
--   **Other Dependencies**: Utilizing various libraries and tools to create compelling features and functionalities.
+## Built with
 
-## Explore My Projects
+- [Next.js](https://nextjs.org/) (Pages Router) and React
+- [Tailwind CSS](https://tailwindcss.com/), with light and dark themes
+- [Framer Motion](https://motion.dev/) for the hero and menu animations
+- Hosted on [Vercel](https://vercel.com/), which deploys every push to `main`
 
-You can explore a selection of my projects that highlight my capabilities as a developer. Each project demonstrates my commitment to craftsmanship and innovation. If you have any questions or want to collaborate, feel free to reach out.
+## How it works
 
-Thank you for taking the time to check out my work, and I look forward to connecting with you!
+- **One page.** The content and sections live in `src/pages/index.jsx`, with shared components in `src/components`.
+- **No theme flicker.** A small inline script in `src/pages/_document.js` sets the theme before the first paint.
+- **Smooth scrolling.** No JavaScript runs on each scroll frame. The progress bar is a CSS scroll-driven animation, and the navbar highlight and back-to-top button use `IntersectionObserver`.
 
-[Visit my portfolio website](https://www.jonathankerth.com)
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build for production |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/jonathankerth) · [GitHub](https://github.com/jonathankerth)
