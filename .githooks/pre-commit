@@ -1,0 +1,7 @@
+#!/bin/sh
+# When the resume changes, rebuild its PDF and preview so they ship together.
+if git diff --cached --name-only | grep -qE '^public/resume/(index\.html|styles\.css)$'; then
+  npm run --silent resume || exit 1
+  git add public/resume/index.html public/resume/styles.css public/resume/preview.png \
+    public/Jonathan-Gallardo-Kerth-Resume.pdf scripts/resume.hash
+fi

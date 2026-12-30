@@ -14,12 +14,11 @@ import {
   FaDownload,
 } from 'react-icons/fa'
 import { FaMeta, FaSquareXTwitter } from 'react-icons/fa6'
-import resumePreview from '../../public/resume-2026-12-29.png'
+import resumePreview from '../../public/resume/preview.png'
 
-// resumePreview is a picture of this PDF. When the PDF changes, re-export the
-// image under a new dated filename and bump ?v= here.
-const resumePdf =
-  'https://jonathankerth-resume.s3.us-west-2.amazonaws.com/Jonathan-Gallardo-Kerth-Resume.pdf?v=2026-12-29'
+// The PDF and resumePreview are built from public/resume/index.html by
+// scripts/build-resume.mjs. Never edit them by hand.
+const resumePdf = '/Jonathan-Gallardo-Kerth-Resume.pdf'
 
 // Shown in search results and link previews
 const siteDescription =

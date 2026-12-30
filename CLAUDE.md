@@ -27,6 +27,15 @@ Styling is **Tailwind with `darkMode: 'class'`**. Global rules (CSS variables `-
 
 This is a JS project with `jsconfig.json` (`allowJs`, `checkJs: false`) — there is no TypeScript checking. Components use `.jsx` for React files and `.js` for non-JSX modules; follow that split.
 
+## Resume
+
+`public/resume/index.html` and `public/resume/styles.css` are the resume. **Edit only those two files.** The PDF (`public/Jonathan-Gallardo-Kerth-Resume.pdf`), the homepage preview (`public/resume/preview.png`) and `scripts/resume.hash` are generated from them.
+
+- Committing a change to the resume runs `.githooks/pre-commit`, which rebuilds the generated files and adds them to the commit. It stops the commit if the resume isn't exactly one page. `npm install` turns the hook on. `npm run resume` runs the same step by hand (needs a Mac with Chrome).
+- `npm run build` fails if the generated files don't match the HTML, so an out-of-date PDF can't be deployed.
+- Never invent or inflate facts. Jonathan is careful about ownership words (built, helped build, developed features for). Ask him when unsure. No em dashes.
+- When facts change, his LinkedIn and GitHub profile README need the same change.
+
 ## Conventions worth knowing
 
 - The pre-paint theme script in `_document.js` and `useTheme.js` are paired — change them together.

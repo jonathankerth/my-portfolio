@@ -27,6 +27,16 @@ module.exports = {
   },
   // Enable compression
   compress: true,
+  // The resume is a plain HTML page in public/resume
+  async redirects() {
+    return [
+      {
+        source: '/resume',
+        destination: '/resume/index.html',
+        permanent: false,
+      },
+    ]
+  },
   // Add security headers for Best Practices score
   async headers() {
     return [

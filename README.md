@@ -19,6 +19,8 @@ My portfolio site: who I am, my resume, and [Toffee Links](https://www.toffeelin
 - **No theme flicker.** A small inline script in `src/pages/_document.js` sets the theme before the first paint.
 - **Smooth scrolling.** No JavaScript runs on each scroll frame. The progress bar is a CSS scroll-driven animation, and the navbar highlight and back-to-top button use `IntersectionObserver`.
 
+- **One source for my resume.** It's a plain HTML page in `public/resume`. A pre-commit hook turns it into the PDF and the homepage preview, and stops the commit if it runs past one page.
+
 ## Run it locally
 
 ```bash
@@ -34,6 +36,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Build for production |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
+| `npm run resume` | Rebuild the resume PDF and preview |
 
 ## Contact
 
