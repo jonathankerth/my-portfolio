@@ -27,12 +27,19 @@ module.exports = {
   },
   // Enable compression
   compress: true,
-  // The resume is a plain HTML page in public/resume
+  // The resume is a plain HTML page in public/resume, served at /resume
+  async rewrites() {
+    return [
+      { source: '/resume', destination: '/resume/index.html' },
+      // index.html links to "styles.css", which resolves to the root at /resume
+      { source: '/styles.css', destination: '/resume/styles.css' },
+    ]
+  },
   async redirects() {
     return [
       {
-        source: '/resume',
-        destination: '/resume/index.html',
+        source: '/resume/index.html',
+        destination: '/resume',
         permanent: false,
       },
     ]

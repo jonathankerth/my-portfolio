@@ -378,10 +378,10 @@ export default function Home() {
           {/* Inline résumé — desktop/tablet only. Mobile gets the View Résumé link above. */}
           <div className="hidden md:block bg-white/70 dark:bg-white/[0.04] rounded-2xl p-4 border border-black/10 dark:border-white/10 shadow-lg max-w-4xl mx-auto relative">
             <a
-              href={resumePdf}
+              href="/resume"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open Jonathan Gallardo-Kerth's resume PDF in a new tab"
+              aria-label="Open Jonathan Gallardo-Kerth's resume in a new tab"
               className="block"
             >
               <Image
