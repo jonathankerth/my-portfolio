@@ -14,12 +14,12 @@ import {
   FaDownload,
 } from 'react-icons/fa'
 import { FaMeta, FaSquareXTwitter } from 'react-icons/fa6'
-import resumePreview from '../../public/resume-2026-11-28.png'
+import resumePreview from '../../public/resume-2026-12-29.png'
 
 // resumePreview is a picture of this PDF. When the PDF changes, re-export the
 // image under a new dated filename and bump ?v= here.
 const resumePdf =
-  'https://jonathankerth-resume.s3.us-west-2.amazonaws.com/Jonathan-Gallardo-Kerth-Resume.pdf?v=2026-11-28'
+  'https://jonathankerth-resume.s3.us-west-2.amazonaws.com/Jonathan-Gallardo-Kerth-Resume.pdf?v=2026-12-29'
 
 // Shown in search results and link previews
 const siteDescription =
