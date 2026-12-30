@@ -45,7 +45,7 @@ const featuredProject = {
   title: 'Toffee Links',
   role: 'Co-owner & lead developer',
   description:
-    'An Everton transfer-rumour tracker, with AI built into the whole product. A Python pipeline pulls posts from X, and Claude reads each one, scores how reliable it is and picks out the players involved. The app adds player stats, then an admin approves each rumour before it goes public. I designed and built it solo.',
+    'An Everton transfer-rumour tracker, with AI built into the whole product. A Python pipeline pulls posts from X, and Claude reads each one, scores how reliable it is and picks out the players involved. The app adds player stats, then an admin approves each rumour before it goes public. I\u2019m the only developer, working with a partner who handles the design and reviews the rumours.',
   stack: [
     'Next.js 15',
     'TypeScript',
